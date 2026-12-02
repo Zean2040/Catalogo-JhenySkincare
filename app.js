@@ -1214,7 +1214,7 @@ products.forEach(p => {
   else p.brand = brandNames.find(brand => p.name.toUpperCase().includes(brand)) || "Sin marca";
 });
 function productGroup(product){
-  return product.category === "Maquillaje" ? "Maquillaje" : product.brand;
+  return product.category === "Maquillaje" ? "MAQUILLAJE" : product.brand;
 }
 
 const brands = [...new Set(products.map(productGroup))]
