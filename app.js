@@ -1196,7 +1196,25 @@ const products = [
 }
 ];
 
-const categories = ["Todos", ...Array.from(new Set(products.map(p => p.category)))];
+// Marcas normalizadas para reunir productos de distintos tipos.
+const brandNames = [
+  "ANUA", "SKIN1004", "CELIMAX", "MEDIPEEL", "ABIB", "DERMA B", "VT",
+  "KSECRET", "DR.ALTHEA", "MEDICUBE", "APLB", "KOJI WHITE", "PURITO SEOUL",
+  "SUNGBOON EDITOR", "EQQUALBERRY", "MIXSOON", "PARNELL", "NOVO", "TOCOBO",
+  "ARENCIA", "ROUND LAB", "TIRTIR", "SACE LADY", "UORAM", "BLACK ROUGE",
+  "SHOBIDO", "GEGE BEAR", "BIOAQUA", "HANDAIYAN", "PUDAIER", "MACK ANDY",
+  "LEEMEMBER", "FWEE"
+];
+products.forEach(p => {
+  if (p.brand) return;
+  if (/CENTEL+IAN24/i.test(p.name)) p.brand = "CENTELLIAN24";
+  else if (p.name.startsWith("COTTON SOFT")) p.brand = "TOCOBO";
+  else if (p.name.startsWith("Tranexamic")) p.brand = "APLB";
+  else if (p.name.startsWith("AXIX-Y")) p.brand = "AXIS-Y";
+  else p.brand = brandNames.find(brand => p.name.toUpperCase().includes(brand)) || "Sin marca";
+});
+const brands = [...new Set(products.map(p => p.brand))]
+  .sort((a, b) => a.localeCompare(b, "es"));
 
 const els = {
   grid: document.getElementById("grid"),
@@ -1225,7 +1243,7 @@ const els = {
 const panelEl = document.querySelector(".drawer__panel");
 
 let state = {
-  category: "Todos",
+  brand: "Todas",
   q: "",
   cart: loadCart(), // { [key]: { id, variantLabel, qty } }
 };
@@ -1303,15 +1321,15 @@ document.addEventListener("keydown", (e) => {
 function renderChips(){
   if (!els.chips) return;
   els.chips.innerHTML = "";
-  categories.forEach(cat => {
+  ["Todas", ...brands].forEach(brand => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "chip" + (state.category === cat ? " is-active" : "");
-    b.textContent = cat;
+    b.className = "chip" + (state.brand === brand ? " is-active" : "");
+    b.textContent = brand;
+    b.setAttribute("aria-pressed", String(state.brand === brand));
     b.addEventListener("click", () => {
-      state.category = cat;
-      Array.from(els.chips.children).forEach(x => x.classList.remove("is-active"));
-      b.classList.add("is-active");
+      state.brand = brand;
+      renderChips();
       render();
     });
     els.chips.appendChild(b);
@@ -1322,25 +1340,39 @@ function render(){
   if (!els.grid) return;
 
   const filtered = products.filter(p => {
-    const okCat = state.category === "Todos" ? true : p.category === state.category;
+    const okBrand = state.brand === "Todas" || p.brand === state.brand;
     const featureText = (p.features || [])
   .flatMap(s => [s.title, ...(s.bullets || [])])
   .filter(Boolean)
   .join(" ");
-    const hay = (p.name + " " + (p.bullets||[]).join(" ") + " " + featureText + " " + p.category).toLowerCase();
+    const hay = (p.name + " " + (p.bullets||[]).join(" ") + " " + featureText + " " + p.brand + " " + p.category).toLowerCase();
     const okQ = state.q ? hay.includes(state.q) : true;
-    return okCat && okQ;
+    return okBrand && okQ;
   });
 
   if (els.sectionTitle){
-    els.sectionTitle.textContent = state.category === "Todos" ? "Productos" : state.category;
+    els.sectionTitle.textContent = state.brand === "Todas" ? "Productos por marca" : state.brand;
   }
   if (els.resultCount){
     els.resultCount.textContent = `${filtered.length} producto(s)`;
   }
 
   els.grid.innerHTML = "";
-  filtered.forEach(p => els.grid.appendChild(productCard(p)));
+  brands.forEach(brand => {
+    const group = filtered.filter(p => p.brand === brand);
+    if (!group.length) return;
+    const heading = document.createElement("h3");
+    heading.className = "brandHeading";
+    heading.textContent = brand;
+    els.grid.appendChild(heading);
+    group.forEach(p => els.grid.appendChild(productCard(p)));
+  });
+  if (!filtered.length){
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "No se encontraron productos para esta búsqueda.";
+    els.grid.appendChild(empty);
+  }
 
   renderCart();
   syncBadges();
