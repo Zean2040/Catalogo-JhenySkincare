@@ -1218,7 +1218,12 @@ function productGroup(product){
 }
 
 const brands = [...new Set(products.map(productGroup))]
-  .sort((a, b) => a.localeCompare(b, "es"));
+  .sort((a, b) => {
+    if (a === b) return 0;
+    if (a === "MAQUILLAJE") return -1;
+    if (b === "MAQUILLAJE") return 1;
+    return a.localeCompare(b, "es");
+  });
 
 const els = {
   grid: document.getElementById("grid"),
