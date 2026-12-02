@@ -42,7 +42,9 @@
       </div>
     </div>
 
-    <!-- Filtros -->
+  </header>
+
+    <!-- Marcas en portada -->
     <div class="wrap filters">
         <div class="promoBanner" aria-label="Banner promocional">
         <img src="assets/banner.webp" alt="Jhen Skincare - Catálogo" loading="lazy">
@@ -52,9 +54,14 @@
         <input id="q" type="search" placeholder="Buscar producto o marca (ej: SKIN1004, Centella…)" />
       </div>
 
-      <div id="chips" class="chips" aria-label="Marcas"></div>
+      <section class="brandPicker" aria-labelledby="brandsTitle">
+        <div class="brandPicker__head">
+          <h1 id="brandsTitle">Elige tu marca</h1>
+          <button id="btnAllBrands" class="chip chip--all" type="button" aria-pressed="false">Todos</button>
+        </div>
+        <div id="chips" class="chips" aria-label="Marcas"></div>
+      </section>
     </div>
-  </header>
 
   <!-- Main -->
   <main class="wrap main">
@@ -73,7 +80,7 @@
 
     <section>
       <div class="sectionHead">
-        <h2 id="sectionTitle">Productos por marca</h2>
+        <h2 id="sectionTitle">Selecciona una marca para ver sus productos</h2>
         <div class="muted" id="resultCount"></div>
       </div>
 

@@ -1243,7 +1243,7 @@ const els = {
 const panelEl = document.querySelector(".drawer__panel");
 
 let state = {
-  brand: "Todas",
+  brand: null,
   q: "",
   cart: loadCart(), // { [key]: { id, variantLabel, qty } }
 };
@@ -1320,8 +1320,18 @@ document.addEventListener("keydown", (e) => {
 ========================== */
 function renderChips(){
   if (!els.chips) return;
+  const allButton = document.getElementById("btnAllBrands");
+  if (allButton){
+    allButton.classList.toggle("is-active", state.brand === "Todos");
+    allButton.setAttribute("aria-pressed", String(state.brand === "Todos"));
+    allButton.onclick = () => {
+      state.brand = "Todos";
+      renderChips();
+      render();
+    };
+  }
   els.chips.innerHTML = "";
-  ["Todas", ...brands].forEach(brand => {
+  brands.forEach(brand => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chip" + (state.brand === brand ? " is-active" : "");
@@ -1340,7 +1350,7 @@ function render(){
   if (!els.grid) return;
 
   const filtered = products.filter(p => {
-    const okBrand = state.brand === "Todas" || p.brand === state.brand;
+    const okBrand = state.brand === "Todos" || p.brand === state.brand;
     const featureText = (p.features || [])
   .flatMap(s => [s.title, ...(s.bullets || [])])
   .filter(Boolean)
@@ -1351,10 +1361,10 @@ function render(){
   });
 
   if (els.sectionTitle){
-    els.sectionTitle.textContent = state.brand === "Todas" ? "Productos por marca" : state.brand;
+    els.sectionTitle.textContent = state.brand === "Todos" ? "Todos los productos" : state.brand || "Selecciona una marca para ver sus productos";
   }
   if (els.resultCount){
-    els.resultCount.textContent = `${filtered.length} producto(s)`;
+    els.resultCount.textContent = state.brand ? `${filtered.length} producto(s)` : "";
   }
 
   els.grid.innerHTML = "";
@@ -1367,7 +1377,7 @@ function render(){
     els.grid.appendChild(heading);
     group.forEach(p => els.grid.appendChild(productCard(p)));
   });
-  if (!filtered.length){
+  if (state.brand && !filtered.length){
     const empty = document.createElement("p");
     empty.className = "muted";
     empty.textContent = "No se encontraron productos para esta búsqueda.";
