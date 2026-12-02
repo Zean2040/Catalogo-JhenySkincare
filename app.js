@@ -6,7 +6,7 @@
    - Características (bullets) alineadas al PDF JhenSkincare
 ========================== */
 
-const BRAND = "Jhen Skincare";
+const BRAND = "Jhen Skin";
 const CITY  = "Trujillo – Perú";
 const SHIP  = "Envíos a todo el Perú";
 
