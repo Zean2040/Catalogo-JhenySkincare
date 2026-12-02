@@ -1213,7 +1213,11 @@ products.forEach(p => {
   else if (p.name.startsWith("AXIX-Y")) p.brand = "AXIS-Y";
   else p.brand = brandNames.find(brand => p.name.toUpperCase().includes(brand)) || "Sin marca";
 });
-const brands = [...new Set(products.map(p => p.brand))]
+function productGroup(product){
+  return product.category === "Maquillaje" ? "Maquillaje" : product.brand;
+}
+
+const brands = [...new Set(products.map(productGroup))]
   .sort((a, b) => a.localeCompare(b, "es"));
 
 const els = {
@@ -1358,7 +1362,7 @@ function render(){
   if (!els.grid) return;
 
   const filtered = products.filter(p => {
-    const okBrand = state.brand === "Todos" || p.brand === state.brand;
+    const okBrand = state.brand === "Todos" || productGroup(p) === state.brand;
     const featureText = (p.features || [])
   .flatMap(s => [s.title, ...(s.bullets || [])])
   .filter(Boolean)
@@ -1377,7 +1381,7 @@ function render(){
 
   els.grid.innerHTML = "";
   brands.forEach(brand => {
-    const group = filtered.filter(p => p.brand === brand);
+    const group = filtered.filter(p => productGroup(p) === brand);
     if (!group.length) return;
     const heading = document.createElement("h3");
     heading.className = "brandHeading";
