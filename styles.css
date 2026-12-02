@@ -717,3 +717,68 @@ body{
   color:#fff;
   z-index:3;
 }
+
+/* Catálogo compacto para celulares: marcas y productos en varias columnas. */
+@media (max-width: 640px){
+  .wrap{ width: calc(100% - 20px); }
+  .topbar{ position: relative; }
+  .topbar__inner{ gap: 8px; padding: 10px 0; }
+  .brand__logo{ width: 34px; height: 34px; }
+  .brand__name{ font-size: 17px; }
+  .brand__tag{ font-size: 11px; gap: 4px; }
+  .topbar__actions{ grid-template-columns: 1fr 1fr; gap: 8px; }
+  .topbar__actions .btn{ padding: 8px; min-height: 40px; font-size: 13px; }
+  .promoBanner{ border-radius: 10px; }
+  .promoBanner img{ height: 90px; }
+  .search input{ padding: 9px 12px; font-size: 16px; }
+  .brandPicker{ margin-top: 2px; }
+  .brandPicker__head{ margin-bottom: 10px; gap: 8px; }
+  .brandPicker__head h1{ font-size: 21px; }
+  .brandPicker .chip--all{ padding: 6px 12px; font-size: 12px; }
+  .filters .chips{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    align-items: stretch;
+  }
+  .brandPicker .chips .chip{
+    min-height: 52px;
+    padding: 8px 4px;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .main{ padding-top: 4px; }
+  .hero{ margin: 8px 0 12px; gap: 8px; }
+  .hero h1{ font-size: 21px; margin-bottom: 4px; }
+  .hero p{ font-size: 12px; line-height: 1.4; }
+  .sectionHead{ margin: 12px 0 8px; flex-wrap: wrap; gap: 4px; }
+  .sectionHead h2{ font-size: 18px; }
+  #resultCount{ font-size: 12px; }
+  .grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .brandHeading{ font-size: 16px; margin-top: 10px; padding-bottom: 6px; }
+  .card{ min-width: 0; min-height: 0; border-radius: 7px; box-shadow: none; }
+  .card__img{ height: auto; aspect-ratio: 3 / 4; }
+  .card__img img{ transform: none; object-fit: contain; }
+  .card__body{ padding: 7px; gap: 7px; }
+  .card__title{ font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
+  .card .bullets{ font-size: 11px; line-height: 1.35; padding-left: 12px; }
+  .card .bullets li{ margin: 3px 0; }
+  .card .featureTitle{ font-size: 12px; margin: 5px 0; }
+  .card__row{ flex-direction: column; align-items: stretch; gap: 6px; }
+  .priceBox{ min-width: 0; }
+  .card .price{ font-size: 13px; overflow-wrap: anywhere; }
+  .card .btn{ min-height: 36px; padding: 6px 3px; font-size: 12px; }
+  .card .variantSel{ min-width: 0; padding: 6px 2px; font-size: 16px; }
+  .card .badgeTag{ left: 4px; top: 4px; padding: 3px 5px; font-size: 10px; }
+  .card .imgNav{ width: 28px; height: 32px; font-size: 12px; }
+  .card .imgNav--prev{ left: 2px; }
+  .card .imgNav--next{ right: 2px; }
+  .card .imgCounter{ bottom: 4px; right: 4px; padding: 2px 5px; font-size: 10px; }
+}
+@media (min-width: 480px) and (max-width: 640px){
+  .filters .chips{ grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 350px){
+  .filters .chips{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
