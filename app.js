@@ -1330,7 +1330,15 @@ function renderChips(){
       render();
     };
   }
-  els.chips.innerHTML = "";
+  // Conservar los botones permite transiciones suaves y mantiene el foco.
+  if (els.chips.children.length){
+    Array.from(els.chips.children).forEach(button => {
+      const selected = button.textContent === state.brand;
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    return;
+  }
   brands.forEach(brand => {
     const b = document.createElement("button");
     b.type = "button";
@@ -1375,7 +1383,11 @@ function render(){
     heading.className = "brandHeading";
     heading.textContent = brand;
     els.grid.appendChild(heading);
-    group.forEach(p => els.grid.appendChild(productCard(p)));
+    group.forEach((p, index) => {
+      const card = productCard(p);
+      card.style.setProperty("--reveal-delay", `${Math.min(index, 5) * 35}ms`);
+      els.grid.appendChild(card);
+    });
   });
   if (state.brand && !filtered.length){
     const empty = document.createElement("p");

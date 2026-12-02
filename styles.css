@@ -782,3 +782,106 @@ body{
   .filters .chips{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Acabado visual: verde botánico, detalles dorados y movimiento suave. */
+:root{
+  --accent: #21634f;
+  --ring: rgba(52, 77, 61, .14);
+  --shadow: 0 8px 28px rgba(41, 57, 43, .08);
+}
+.topbar{
+  background: rgba(255, 250, 243, .94);
+  box-shadow: 0 3px 20px rgba(42, 31, 26, .04);
+}
+.brand__name{ color: var(--accent); }
+.brand__logo{ box-shadow: 0 0 0 3px rgba(216, 181, 107, .18); }
+.filters{ padding-top: 14px; }
+.promoBanner{ border-color: rgba(216, 181, 107, .4); }
+.search input{
+  background: rgba(255, 255, 255, .92);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.brandPicker__head h1{ color: var(--accent); }
+.brandPicker .chips .chip{
+  position: relative;
+  color: #385044;
+  background: linear-gradient(150deg, #fff, #fafbf7);
+  border-color: rgba(52, 77, 61, .14);
+  box-shadow: 0 2px 5px rgba(41, 57, 43, .04);
+  transition: transform .2s ease, background .2s ease, color .2s ease,
+    border-color .2s ease, box-shadow .2s ease;
+}
+.brandPicker .chips .chip.is-active,
+.brandPicker .chip--all.is-active{
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(33, 99, 79, .2);
+}
+.btn, .iconBtn{
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn--primary{
+  background: linear-gradient(145deg, #2d8064, #205e4b);
+  box-shadow: 0 3px 9px rgba(33, 99, 79, .16);
+}
+.btn:active, .brandPicker .chip:active{ transform: scale(.97); }
+.btn:focus-visible, .iconBtn:focus-visible, .imgNav:focus-visible{
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.hero{ border-left: 3px solid var(--gold); padding-left: 12px; }
+.brandHeading{
+  color: var(--accent);
+  letter-spacing: .04em;
+  border-bottom-color: rgba(216, 181, 107, .5);
+}
+.card{
+  background: #fff;
+  border-color: rgba(52, 77, 61, .1);
+  box-shadow: 0 3px 12px rgba(41, 57, 43, .06);
+  transition: box-shadow .25s ease, border-color .25s ease;
+  animation: productReveal .35s ease both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+.card__img{ background: #f6f8f4; }
+.card__img img{ transition: transform .35s ease; }
+.card .price{ color: var(--accent); }
+.badgeTag{ background: rgba(255, 255, 255, .95); }
+.contact__card{
+  background: linear-gradient(135deg, #fff, #eff5ef);
+  border-color: rgba(33, 99, 79, .15);
+}
+.drawer.is-open .drawer__panel{ animation: drawerReveal .25s ease both; }
+.drawer.is-open .drawer__backdrop{ animation: backdropReveal .25s ease both; }
+@media (hover: hover) and (pointer: fine){
+  .brandPicker .chips .chip:hover{
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 5px 12px rgba(33, 99, 79, .12);
+  }
+  .card:hover{ border-color: rgba(33, 99, 79, .3); box-shadow: var(--shadow); }
+  .card:hover .card__img img{ transform: scale(1.035); }
+  .btn:not(:disabled):hover{ transform: translateY(-1px); }
+}
+@keyframes productReveal{
+  from{ opacity: 0; transform: translateY(10px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+@keyframes drawerReveal{
+  from{ opacity: 0; transform: translateX(24px); }
+  to{ opacity: 1; transform: translateX(0); }
+}
+@keyframes backdropReveal{ from{ opacity: 0; } to{ opacity: 1; } }
+@media (max-width: 640px){
+  .filters{ padding-top: 8px; }
+  .card{ border-radius: 9px; }
+  .brandPicker .chips .chip{ border-radius: 7px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
