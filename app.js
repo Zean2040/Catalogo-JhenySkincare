@@ -17,6 +17,25 @@ const PHONE_E164  = "51" + PHONE_LOCAL;
    Productos (BULLETS segun PDF)
 ========================== */
 const products = [
+  {
+    id: "tage-cica-tree-water-jelly",
+    brand: "TAGE",
+    displayGroup: "BEAUTY OF JOSEON",
+    category: "Bloqueadores",
+    name: "Sérum solar Cica-Tree Water Jelly",
+    price: 80,
+    bullets: ["SPF 50+ PA++++", "Contenido: 50 ml."],
+    image: "assets/products/tage-cica-tree-water-jelly.jpg"
+  },
+  {
+    id: "tage-cica-tree-shaking-glow-sun",
+    brand: "TAGE",
+    category: "Bloqueadores",
+    name: "Protector solar en spray Cica-Tree Shaking Glow Sun",
+    price: 80,
+    bullets: ["SPF 50+ PA++++", "Contenido: 50 ml."],
+    image: "assets/products/tage-cica-tree-shaking-glow-sun.jpg"
+  },
   // BLOQUEADORES
   {
     id: "bloq-skin1004-hyalu-cica",
@@ -1203,7 +1222,7 @@ const brandNames = [
   "SUNGBOON EDITOR", "EQQUALBERRY", "MIXSOON", "PARNELL", "NOVO", "TOCOBO",
   "ARENCIA", "ROUND LAB", "TIRTIR", "SACE LADY", "UORAM", "BLACK ROUGE",
   "SHOBIDO", "GEGE BEAR", "BIOAQUA", "HANDAIYAN", "PUDAIER", "MACK ANDY",
-  "LEEMEMBER", "FWEE"
+  "LEEMEMBER", "FWEE", "TAGE", "BEAUTY OF JOSEON"
 ];
 products.forEach(p => {
   if (p.brand) return;
@@ -1214,10 +1233,11 @@ products.forEach(p => {
   else p.brand = brandNames.find(brand => p.name.toUpperCase().includes(brand)) || "Sin marca";
 });
 function productGroup(product){
+  if (product.displayGroup) return product.displayGroup;
   return product.category === "Maquillaje" ? "MAQUILLAJE" : product.brand;
 }
 
-const brands = [...new Set(products.map(productGroup))]
+const brands = [...new Set([...products.map(productGroup), "TAGE", "BEAUTY OF JOSEON"])]
   .sort((a, b) => {
     if (a === b) return 0;
     if (a === "MAQUILLAJE") return -1;
