@@ -20,7 +20,6 @@ const products = [
   {
     id: "tage-cica-tree-water-jelly",
     brand: "TAGE",
-    displayGroup: "BEAUTY OF JOSEON",
     category: "Bloqueadores",
     name: "Sérum solar Cica-Tree Water Jelly",
     price: 80,
@@ -1232,8 +1231,7 @@ products.forEach(p => {
   else p.brand = brandNames.find(brand => p.name.toUpperCase().includes(brand)) || "Sin marca";
 });
 function productGroup(product){
-  if (product.displayGroup) return product.displayGroup;
-  return product.category === "Maquillaje" ? "MAQUILLAJE" : product.brand;
+  return product.category === "Maquillaje" ? "MAQUILLAJE" : product.brand.toUpperCase();
 }
 
 const brands = [...new Set([...products.map(productGroup), "TAGE", "BEAUTY OF JOSEON"])]
