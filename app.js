@@ -25,7 +25,7 @@ const products = [
     name: "Sérum solar Cica-Tree Water Jelly",
     price: 80,
     bullets: ["SPF 50+ PA++++", "Contenido: 50 ml."],
-    image: "assets/products/tage-cica-tree-water-jelly.jpg"
+    image: "assets/products/tage-cica-tree-water-jelly.jpeg"
   },
   {
     id: "tage-cica-tree-shaking-glow-sun",
@@ -34,7 +34,7 @@ const products = [
     name: "Protector solar en spray Cica-Tree Shaking Glow Sun",
     price: 80,
     bullets: ["SPF 50+ PA++++", "Contenido: 50 ml."],
-    image: "assets/products/tage-cica-tree-shaking-glow-sun.jpg"},
+    image: "assets/products/tage-cica-tree-shaking-glow-sun.jpeg"},
   // BLOQUEADORES
   {
     id: "bloq-skin1004-hyalu-cica",
