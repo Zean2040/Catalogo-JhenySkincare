@@ -18,6 +18,216 @@ const PHONE_E164  = "51" + PHONE_LOCAL;
 ========================== */
 const products = [
   {
+    id: "medicube-mascarilla-nocturna-collagen-wrapping",
+    brand: "MEDICUBE",
+    category: "Mascarillas",
+    name: "Mascarilla Nocturna Collagen Wrapping",
+    price: 110,
+    bullets: [ "Contenido: 75 ml."],
+    image: "assets/products/wrapping.png"
+  },
+  {
+    id: "anua-crema-colageno-retinol-peptidos-gua-sha",
+    brand: "ANUA",
+    category: "Cremas faciales",
+    name: "Crema de Colageno + Retinol + Peptidos Gua Sha",
+    price: 115,
+    bullets: [ "Contenido: 80 ml."],
+    image: "assets/products/guasha.png",
+  },
+  {
+    id: "cos-de-baha-serum-acido-glicolico-10",
+    brand: "COS DE BAHA",
+    category: "Sérums",
+    name: "Serum de Acido Glicólico 10",
+    price: 95,
+    bullets: [ "Contenido: 30 ml."],
+    image: "assets/products/baha.png"
+  },
+  {
+    id: "purito-crema-facial-oat-in-gel",
+    brand: "PURITO SEOUL",
+    category: "Cremas faciales",
+    name: "Crema Facial Oat-In en Gel",
+    price: 90,
+    bullets: [ "Contenido: 100 ml."],
+    image: "assets/products/oatin.png"
+  },
+  {
+    id: "purito-crema-facial-hidratante-sin-aroma",
+    brand: "PURITO SEOUL",
+    category: "Cremas faciales",
+    name: "Crema Facial Hidratante sin Aroma",
+    price: 90,
+    bullets: [ "Contenido: 50 ml."],
+    image: "assets/products/wonder.png"
+  },
+  {
+    id: "aplb-serum-aha-bha-pha",
+    brand: "APLB",
+    category: "Sérums",
+    name: "Serum AHA+BHA+PHA",
+    price: 75,
+    image: "assets/products/aha.png",
+  },
+  {
+    id: "aplb-serum-acido-salicilico-arbutin",
+    brand: "APLB",
+    category: "Sérums",
+    name: "Serum de Acido Salicilico + Arbutin",
+    price: 75,
+    image: "assets/products/salicilico.png",
+  },
+  {
+    id: "aestura-crema-barrera-atopica-365",
+    brand: "AESTURA",
+    category: "Cremas faciales",
+    name: "Crema Barrera Atopica 365",
+    price: 135,
+     bullets: [ "Contenido: 80 ml."],
+    image: "assets/products/Aestura.png",
+  },
+  {
+    id: "arencia-serum-retinal-booster-shot",
+    brand: "ARENCIA",
+    category: "Sérums",
+    name: "Serum Retinal Booster Shot",
+    price: 95,
+    bullets: [ "Contenido: 30 ml."],
+    image: "assets/products/VitaminaC.png"
+  },
+  {
+    id: "arencia-serum-facial-vitamina-c-booster-shot",
+    brand: "ARENCIA",
+    category: "Sérums",
+    name: "Serum Facial Vitamina C Booster Shot",
+    price: 95,
+    bullets: [ "Contenido: 30 ml."],
+    image: "assets/products/arencia.png"
+  },
+  {
+    id: "etude-tonico-soon-jung-ph-5-5",
+    brand: "ETUDE",
+    category: "Tónicos",
+    name: "Tónico Soon Jung pH 5.5",
+    price: 95,
+    bullets: [ "Contenido: 200 ml."],
+    image: "assets/products/Soon-jung.png",
+  },
+  {
+    id: "medicube-acido-kojico-curcuma-tonico-renovador",
+    brand: "MEDICUBE",
+    category: "Tónicos",
+    name: "Acido Kojico y Curcuma Tónico Renovador",
+    price: 110,
+    bullets: [ "Contenido: 150 ml."],
+    image: "assets/products/curcuma.png"
+  },
+  {
+    id: "cosrx-serum-the-alpha-arbutin-2",
+    brand: "COSRX",
+    category: "Sérums",
+    name: "Serum The Alpha-Arbutin 2",
+    price: 105,
+    bullets: [ "Contenido: 50 ml."],
+    image: "assets/products/cosrx.png"
+  },
+  {
+    id: "benton-gel-calmante-aloe-propolis",
+    brand: "BENTON",
+    category: "Cremas faciales",
+    name: "Gel Calmante Aloe Propolis",
+    price: 90,
+    bullets: [ "Contenido: 100 ml."],
+    image: "assets/products/gel-calmante.png"
+  },
+  {
+    id: "skin1004-espuma-madagascar-centella-tea-trica",
+    brand: "SKIN1004",
+    category: "Limpiadores faciales",
+    name: "Espuma limpiadora Madagascar Centella Tea-Trica",
+    price: 75,
+    bullets: [ "Contenido: 125 ml."],
+    image: "assets/products/tea-trica.png"
+  },
+  {
+    id: "skin1004-ampolla-facial-acido-acelaico-10",
+    brand: "SKIN1004",
+    category: "Sérums",
+    name: "Ampolla Facial Acido Azelaico 10",
+    price: 95,
+    bullets: [ "Contenido: 100 ml."],
+    image: "assets/products/acido-azelaico.png"
+  },
+  {
+    id: "nida-crema-hidratante",
+    brand: "NIDA",
+    category: "Cremas faciales",
+    name: "Crema Hidratante",
+    price: 90,
+    bullets: [ "Contenido: 100 ml."],
+    image: "assets/products/nida.png"
+  },
+  {
+    id: "centellian24-360-shot-pdrn-active-serum",
+    brand: "CENTELLIAN24",
+    category: "Sérums",
+    name: "Serum 360 Shot PDRN Active Serum",
+    price: 105,
+    image: "assets/products/shot.png"
+  },
+  {
+    id: "centellian24-madeca-cream-zero",
+    brand: "CENTELLIAN24",
+    category: "Cremas faciales",
+    name: "Crema Madeca Cream Zero",
+    price: 95,
+    image: "assets/products/zero.png"
+  },
+  {
+    id: "vt-serum-capillar-pdrn",
+    brand: "VT",
+    category: "Cuidado capilar",
+    name: "Serum Capillar de PDRN",
+    price: 110,
+    image: "assets/products/suero.png"
+  },
+  {
+    id: "boj-relief-sun-rice-probiotics",
+    brand: "BEAUTY OF JOSEON",
+    category: "Bloqueadores",
+    name: "Protector Solar Relief Sun Rice + Probiotics",
+    price: 80,
+    bullets: ["SPF 50+ PA++++", "Contenido: 50 ml."],
+    image: "assets/products/Aqua-fresh.png"
+  },
+  {
+    id: "boj-relief-sun-aqua-fresh",
+    brand: "BEAUTY OF JOSEON",
+    category: "Bloqueadores",
+    name: "Protector Solar Relief Sun Aqua-fresh",
+    price: 80,  
+    bullets: ["SPF 50+ PA++++", "Contenido: 50 ml."],
+    image: "assets/products/probiotics.png"
+  },
+  {
+    id: "boj-relief-sun-aqua-fresh",
+    brand: "BEAUTY OF JOSEON",
+    category: "Bloqueadores",
+    name: "Gel de Agua Red Bean",
+    price: 95,  
+    bullets: [ "Contenido: 100 ml."],
+    image: "assets/products/red-bean.png"
+  }, {
+    id: "boj-relief-sun-aqua-fresh",
+    brand: "BEAUTY OF JOSEON",
+    category: "Bloqueadores",
+    name: "Serum Pore Firming Red Bean PDRN + Peptide",
+    price: 95,  
+    bullets: [ "Contenido: 30 ml."],
+    image: "assets/products/serum-pore.png"
+  },
+  {
     id: "tage-cica-tree-water-jelly",
     brand: "TAGE",
     category: "Bloqueadores",
@@ -26,7 +236,8 @@ const products = [
     bullets: ["SPF 50+ PA++++", "Contenido: 50 ml."],
     image: "assets/products/tage-cica-tree-water-jelly.jpeg"
   },
-  {
+  
+{
     id: "tage-cica-tree-shaking-glow-sun",
     brand: "TAGE",
     category: "Bloqueadores",
@@ -140,6 +351,7 @@ const products = [
       "Contiene propiedades antioxidantes.",
       "Protector solar con color."
     ],
+    status:"Agotado",
     price:80,
     image:"assets/products/anua-heartleaf-suncream.webp"
   },
@@ -241,7 +453,7 @@ const products = [
   {
     id:"serum-ksecret-1988-cream",
     category:"Sérums",
-    name:"KSECRET - Seoul 1988 Cream Retinal Liposome 1% + Fermented Rice",
+    name:"KSECRET - Seoul 1988 Serum Retinal Liposome 1% + Fermented Rice",
     bullets:[
       "Unifica el tono y aporta luminosidad.",
       "Textura suave y ligera.",
@@ -249,7 +461,7 @@ const products = [
       "Estimula la regeneración cutánea.",
       "Nutre y fortalece la barrera cutánea."
     ],
-    price:80,
+    price:85,
     image:"assets/products/ksecret-1988-cream.jpeg"
   },
 
@@ -317,7 +529,6 @@ const products = [
       "Antioxidante contra el envejecimiento.",
       "Regenera y fortalece la piel."
     ],
-    status:"Agotado",
     price:90,
     image:"assets/products/dralthea-vitc-boosting.png"
   },
@@ -424,7 +635,6 @@ const products = [
       "Mejorar la luminosidad y el tono desigual",
       "Alisa líneas finas y mejora la textura general"
     ], 
-    status:"Agotado",
     price: 90,
     image:"assets/products/purito_txa.webp"
   },
@@ -523,7 +733,6 @@ const products = [
       "Reduce manchas y previene la hiperpigmentación",
       "Acto para todo tipo de piel incluyendo sensibles"
     ],
-    status:"agotado",
     price:95,
     image:"assets/products/eqqual.webp"
    },
@@ -630,8 +839,7 @@ const products = [
       "Hidrata intensamente sin obstruir los poros.",
       "Ilumina el tono y revitaliza la piel apagada."
     ],
-    status:"Agotado",
-    price:85,
+    price:90,
     image:"assets/products/dralthea-345.png"
   },
 
@@ -685,7 +893,6 @@ const products = [
     "Reduce arrugas y mejora la firmeza de la piel",
     "Mejora la elasticidad con ADN de salmón"
   ],
-  status:"Agotado",
   price:95,
   image:"assets/products/centelian_crema.jpg"
   },
@@ -824,7 +1031,6 @@ const products = [
       "Aporta iluminación y mejora el contorno.",
       "Firmeza y elasticidad."
     ],
-    status:"Agotado",
     price:85,
     image:"assets/products/eye-ksecret-1988.webp"
   },
@@ -852,7 +1058,6 @@ const products = [
       "Mejora la elasticidad de la piel.",
       "Ideal para arrugas intensas.",
     ],
-    status:"Agotado",
     price:90,
     image:"assets/products/360shot1.webp"
   }, 
@@ -956,7 +1161,6 @@ const products = [
       "Suaviza la textura de la piel.",
       "Eficaz para tratar los comedones y el Acné"
     ],
-    status:"Agotado",
     price:105,
     image:"assets/products/medicube_limpiador.webp"
   },
@@ -1220,7 +1424,7 @@ const brandNames = [
   "SUNGBOON EDITOR", "EQQUALBERRY", "MIXSOON", "PARNELL", "NOVO", "TOCOBO",
   "ARENCIA", "ROUND LAB", "TIRTIR", "SACE LADY", "UORAM", "BLACK ROUGE",
   "SHOBIDO", "GEGE BEAR", "BIOAQUA", "HANDAIYAN", "PUDAIER", "MACK ANDY",
-  "LEEMEMBER", "FWEE", "TAGE", "BEAUTY OF JOSEON"
+  "LEEMEMBER", "FWEE", "TAGE", "BEAUTY OF JOSEON", "NIDA", "BENTON", "COSRX", "ETUDE", "AESTURA", "COS DE BAHA"
 ];
 products.forEach(p => {
   if (p.brand) return;
@@ -1234,7 +1438,7 @@ function productGroup(product){
   return product.category === "Maquillaje" ? "MAQUILLAJE" : product.brand.toUpperCase();
 }
 
-const brands = [...new Set([...products.map(productGroup), "TAGE", "BEAUTY OF JOSEON"])]
+const brands = [...new Set([...products.map(productGroup), "TAGE", "BEAUTY OF JOSEON", "NIDA", "BENTON", "COSRX", "ETUDE", "AESTURA", "COS DE BAHA"])]
   .sort((a, b) => {
     if (a === b) return 0;
     if (a === "MAQUILLAJE") return -1;
