@@ -529,7 +529,7 @@ const products = [
       "Antioxidante contra el envejecimiento.",
       "Regenera y fortalece la piel."
     ],
-    price:90,
+    price:95,
     image:"assets/products/dralthea-vitc-boosting.png"
   },
 
@@ -559,7 +559,7 @@ const products = [
       "Reduce arrugas y signos de envejecimiento.",
       "Regenera y fortalece la piel."
     ],
-    price:85,
+    price:90,
     image:"assets/products/celimax-retinal.webp"
   },
 
@@ -839,7 +839,7 @@ const products = [
       "Hidrata intensamente sin obstruir los poros.",
       "Ilumina el tono y revitaliza la piel apagada."
     ],
-    price:90,
+    price:95,
     image:"assets/products/dralthea-345.png"
   },
 
